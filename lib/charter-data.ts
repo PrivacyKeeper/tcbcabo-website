@@ -202,6 +202,12 @@ export const SPECIES_DATA: Record<string, any> = {
 export const GALLERY_IMAGES = [
   { src: '/images/gallery/catch-wahoo-dorado-1.jpg', alt: 'Wahoo & Dorado — TCB, Cabo San Lucas', category: 'fishing' },
   { src: '/images/gallery/catch-dorado-2.jpg', alt: 'Dorado haul — TCB, Sea of Cortez', category: 'fishing' },
+  { src: '/images/gallery/catch-sunset-rods.jpg', alt: 'Sunset lines out — TCB, Cabo San Lucas', category: 'fishing' },
+  { src: '/images/gallery/catch-el-arco-reel.jpg', alt: 'Golden hour at El Arco — TCB', category: 'fishing' },
+  { src: '/images/gallery/catch-dorado-wahoo-headland.jpg', alt: 'Dorado & wahoo haul — Sea of Cortez', category: 'fishing' },
+  { src: '/images/gallery/catch-wahoo-held.jpg', alt: 'Wahoo on the deck — TCB', category: 'fishing' },
+  { src: '/images/gallery/catch-fighting-chair.jpg', alt: 'Hooked up in the fighting chair — TCB', category: 'fishing' },
+  { src: '/images/gallery/catch-tuna-deck.jpg', alt: 'Yellowfin tuna & dorado — TCB', category: 'fishing' },
   { src: '/images/gallery/tcb-stern.jpg', alt: 'TCB stern view showing hull and logo', category: 'boat' },
   { src: '/images/gallery/fishing-equipment.jpg', alt: 'Premium fishing rods and tackle on deck', category: 'fishing' },
   { src: '/images/gallery/tournament-win.jpg', alt: 'TCB crew with $37,200 tournament winning check', category: 'tournament' },
