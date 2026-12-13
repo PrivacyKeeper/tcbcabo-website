@@ -229,3 +229,31 @@ model VillaBooking {
   @@index([checkOutDate])
   @@index([status])
 }
+
+/// Automated daily weather + sea conditions report (Open-Meteo), written by
+/// POST/GET /api/cron/daily-report. crewNotes is optional and only shown when
+/// the captain/crew supply it — the automated job never writes catches.
+model DailyConditionsReport {
+  id           String   @id @default(cuid())
+  reportDate   DateTime @unique @db.Date
+  title        String
+  summary      String
+  outlook      String?
+  conditions   String?
+  waterTemp    String?
+  wind         String?
+  seas         String?
+  sunrise      String?
+  sunset       String?
+  tides        String?
+  inSeason     String[]
+  laPazSummary String?
+  crewNotes    String?
+  data         Json?
+  source       String   @default("Open-Meteo")
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([published, reportDate(sort: Desc)])
+}
