@@ -16,7 +16,7 @@ const formatDate = (d: string, withWeekday = true) =>
  */
 export function AreaFleetReport({ report }: { report: PublicAreaFleetReport | null }) {
   return (
-    <section id="around-cabo" aria-labelledby="around-cabo-title" className="max-w-[900px] mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+    <section id="around-cabo" aria-labelledby="around-cabo-title" className="scroll-mt-24 max-w-[900px] mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
       <div className="rounded-2xl border border-dashed border-sky-300/40 bg-slate-900/50 p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="inline-flex items-center gap-2 text-sky-300 text-sm uppercase tracking-widest font-semibold">
