@@ -133,6 +133,9 @@ export function SiteHeader() {
                   <DropdownMenuItem onClick={() => router.push('/the-boat#cash-flow')} className="cursor-pointer hover:bg-primary/20">
                     Cash Flow — 26&apos; Angler
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => router.push('/fishing-report')} className="cursor-pointer hover:bg-primary/20 border-t border-white/5 text-[#D1A861]">
+                    <Fish className="w-4 h-4 mr-2" /> Crew Fishing Report
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -231,6 +234,7 @@ export function SiteHeader() {
               </div>
 
               {/* Plain Links */}
+              <Link href="/fishing-report" className="flex items-center gap-3 px-4 py-3 text-lg border-b border-white/5"><Fish className="w-5 h-5 text-primary" /> Fishing Report</Link>
               <Link href="/species" className="flex items-center gap-3 px-4 py-3 text-lg border-b border-white/5"><Fish className="w-5 h-5 text-primary" /> Species</Link>
               <Link href="/gallery" className="flex items-center gap-3 px-4 py-3 text-lg border-b border-white/5"><Camera className="w-5 h-5 text-primary" /> Gallery</Link>
               <Link href="/tournaments" className="flex items-center gap-3 px-4 py-3 text-lg border-b border-white/5"><Trophy className="w-5 h-5 text-primary" /> Tournaments</Link>

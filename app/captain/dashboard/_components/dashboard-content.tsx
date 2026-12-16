@@ -47,6 +47,13 @@ const SPECIES_OPTIONS = [
   "Skipjack",
 ];
 
+// Report dates use Cabo local time (America/Mazatlan).
+const caboToday = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mazatlan" }).format(new Date());
+
+const shortDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
 type Boat = {
   id: string;
   name: string;
@@ -82,7 +89,9 @@ export function DashboardContent() {
   const [newReason, setNewReason] = useState("");
   const [savingBlackout, setSavingBlackout] = useState(false);
 
+  const [reportDate, setReportDate] = useState(caboToday);
   const [title, setTitle] = useState("");
+  const [released, setReleased] = useState("");
   const [conditions, setConditions] = useState("");
   const [waterTemp, setWaterTemp] = useState("");
   const [species, setSpecies] = useState<string[]>([]);
@@ -235,7 +244,9 @@ export function DashboardContent() {
   }, []);
 
   const resetReportForm = useCallback(() => {
+    setReportDate(caboToday());
     setTitle("");
+    setReleased("");
     setConditions("");
     setWaterTemp("");
     setSpecies([]);
@@ -251,10 +262,23 @@ export function DashboardContent() {
       return;
     }
 
-    if (!title.trim()) {
-      toast.error("Add a title");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDate) || reportDate > caboToday()) {
+      toast.error("Pick the date of the trip (today or earlier)");
       return;
     }
+
+    if (!catches.trim() && !released.trim() && species.length === 0 && !highlights.trim()) {
+      toast.error("Add what was caught or released, or a short note");
+      return;
+    }
+
+    const boatName = boats.find((boat) => boat.id === selectedBoatId)?.name ?? "";
+    const finalTitle =
+      title.trim() || `${boatName.split(/\s+[—–-]\s+/)[0] || "Fishing"} Report — ${shortDate(reportDate)}`;
+    const catchLines = [
+      catches.trim() && `Boated: ${catches.trim()}`,
+      released.trim() && `Released: ${released.trim()}`,
+    ].filter(Boolean);
 
     setSubmitting(true);
 
@@ -264,11 +288,12 @@ export function DashboardContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           boatId: selectedBoatId,
-          title,
+          date: reportDate,
+          title: finalTitle,
           conditions,
           waterTemp,
           species,
-          catches,
+          catches: catchLines.join("\n"),
           highlights,
           hotspots,
           storageKeys: uploadedPhotos.map((photo) => photo.storageKey),
@@ -293,7 +318,10 @@ export function DashboardContent() {
     }
   }, [
     selectedBoatId,
+    boats,
+    reportDate,
     title,
+    released,
     conditions,
     waterTemp,
     species,
@@ -501,8 +529,21 @@ export function DashboardContent() {
                 New Fishing Report
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Select the boat, add photos and details, then publish.
+                Post what the boat caught and released. It shows on the public Fishing Report page
+                (/fishing-report) — only real catches, please.
               </p>
+            </div>
+
+            <div>
+              <Label className="mb-1 block text-xs text-muted-foreground">
+                Trip date *
+              </Label>
+              <Input
+                type="date"
+                value={reportDate}
+                max={caboToday()}
+                onChange={(event) => setReportDate(event.target.value)}
+              />
             </div>
 
             <div>
@@ -544,12 +585,12 @@ export function DashboardContent() {
 
             <div>
               <Label className="mb-1 block text-xs text-muted-foreground">
-                Report Title *
+                Headline (optional)
               </Label>
               <Input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="e.g. Hot Marlin Bite Today!"
+                placeholder={'Leave blank for "TCB Report — Dec 16"'}
               />
             </div>
 
@@ -624,7 +665,7 @@ export function DashboardContent() {
 
             <div>
               <Label className="mb-2 block text-xs text-muted-foreground">
-                Species Caught
+                Species (caught or released)
               </Label>
 
               <div className="flex flex-wrap gap-2">
@@ -671,12 +712,23 @@ export function DashboardContent() {
 
             <div>
               <Label className="mb-1 block text-xs text-muted-foreground">
-                Catches
+                Boated / kept
               </Label>
               <Input
                 value={catches}
                 onChange={(event) => setCatches(event.target.value)}
-                placeholder="2 marlin released, 3 tuna"
+                placeholder="3 yellowfin tuna, 2 dorado"
+              />
+            </div>
+
+            <div>
+              <Label className="mb-1 block text-xs text-muted-foreground">
+                Released
+              </Label>
+              <Input
+                value={released}
+                onChange={(event) => setReleased(event.target.value)}
+                placeholder="2 striped marlin"
               />
             </div>
 
@@ -693,12 +745,12 @@ export function DashboardContent() {
 
             <div>
               <Label className="mb-1 block text-xs text-muted-foreground">
-                Highlights
+                Notes
               </Label>
               <Textarea
                 value={highlights}
                 onChange={(event) => setHighlights(event.target.value)}
-                placeholder="Quick summary of the day..."
+                placeholder="Short notes on the day..."
                 rows={3}
               />
             </div>
@@ -708,8 +760,7 @@ export function DashboardContent() {
               disabled={
                 submitting ||
                 uploadingPhotos ||
-                !selectedBoatId ||
-                !title.trim()
+                !selectedBoatId
               }
               className="w-full"
               size="lg"
@@ -756,6 +807,7 @@ export function DashboardContent() {
                                 {
                                   month: "short",
                                   day: "numeric",
+                                  timeZone: "UTC",
                                 },
                               )
                             : ""}
