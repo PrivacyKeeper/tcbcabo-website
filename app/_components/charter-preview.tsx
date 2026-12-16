@@ -95,13 +95,19 @@ export function CharterPreview() {
 
         <div className="flex flex-col items-center gap-3 mt-8">
           <Link href="/charters">
-            <Button variant="outline" className="w-56 border-primary/30 text-primary hover:bg-primary/10">
+            <Button variant="outline" className="w-64 border-primary/30 text-primary hover:bg-primary/10">
               View All Packages
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
+          <Link href="/fishing-report#around-cabo">
+            <Button className="w-64">
+              <Fish className="w-4 h-4 mr-2" />
+              Fishing Reports Around Cabo
+            </Button>
+          </Link>
           <Link href="/tournaments">
-            <Button className="w-56">
+            <Button className="w-64">
               <Trophy className="w-4 h-4 mr-2" />
               Fishing Tournaments
             </Button>

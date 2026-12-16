@@ -53,7 +53,7 @@ export function BoatHighlight() {
   });
 
   return (
-    <section ref={ref} className="bg-muted/30 py-16 sm:py-24">
+    <section ref={ref} className="overflow-x-clip bg-muted/30 py-16 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <motion.div
