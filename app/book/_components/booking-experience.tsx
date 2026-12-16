@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Building2, Ship } from 'lucide-react';
 import { BookingForm } from './booking-form';
 import { VillaBookingForm } from './villa-booking-form';
+import { WeatherButton } from '@/components/weather-button';
 
 export function BookingExperience() {
   const searchParams = useSearchParams();
@@ -17,6 +18,9 @@ export function BookingExperience() {
   return (
     <>
       <div className="mx-auto max-w-[700px] px-4 pt-8 sm:px-6">
+        <div className="mb-4 flex justify-end">
+          <WeatherButton variant="inline" />
+        </div>
         <p className="mb-3 text-center text-sm font-semibold uppercase tracking-wider text-primary">
           What would you like to book?
         </p>
