@@ -59,6 +59,13 @@ export function SiteFooter() {
               </Link>
 
               <Link
+                href="/fishing-report"
+                className="text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                Crew Fishing Report
+              </Link>
+
+              <Link
                 href="/gallery"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >

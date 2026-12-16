@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/charters`, priority: 0.9 },
     { url: `${siteUrl}/book`, priority: 0.9 },
     { url: `${siteUrl}/species`, priority: 0.8 },
+    { url: `${siteUrl}/fishing-report`, priority: 0.7 },
     { url: `${siteUrl}/gallery`, priority: 0.7 },
     { url: `${siteUrl}/the-boat`, priority: 0.7 },
     { url: `${siteUrl}/contact`, priority: 0.6 },
