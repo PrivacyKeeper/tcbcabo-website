@@ -10,6 +10,7 @@ import {
   CalendarDays, Home, Send, ChevronDown 
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { WeatherButton } from '@/components/weather-button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -131,6 +132,8 @@ export function SiteHeader() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
+              <WeatherButton className="ml-1" />
+
               {/* Book Now Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -166,6 +169,7 @@ export function SiteHeader() {
 
             {/* Mobile Menu Button + Phone Header */}
             <div className="flex items-center gap-2 lg:hidden">
+              <WeatherButton />
               <a href={`tel:${PHONE_NUMBER}`} className="p-2 text-primary">
                 <Phone className="w-5 h-5" />
               </a>
@@ -184,7 +188,7 @@ export function SiteHeader() {
             {/* Desktop Phone */}
             <a href={`tel:${PHONE_NUMBER}`} className="hidden lg:flex items-center gap-2 text-primary hover:text-primary/80 transition-colors">
               <Phone className="w-4 h-4" />
-              <span className="font-mono text-sm">{PHONE_DISPLAY}</span>
+              <span className="hidden xl:inline whitespace-nowrap font-mono text-sm">{PHONE_DISPLAY}</span>
             </a>
           </div>
         </div>
