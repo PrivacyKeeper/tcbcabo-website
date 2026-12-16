@@ -107,6 +107,28 @@ model BlockedDate {
   @@index([date])
 }
 
+/// Cabo-area fishing tournaments (public /tournaments page). Boats fishing a
+/// tournament are recorded as BlockedDate rows tagged "[tournament:<slug>]".
+model Tournament {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  organizer    String?
+  location     String
+  startDate    DateTime  @db.Date
+  endDate      DateTime  @db.Date
+  fishingStart DateTime? @db.Date
+  fishingEnd   DateTime? @db.Date
+  flexibleDays Int?
+  description  String?
+  sourceUrl    String?
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([active, startDate])
+}
+
 model FishingReport {
   id         String               @id @default(cuid())
   boatId     String?

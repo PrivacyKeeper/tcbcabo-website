@@ -66,6 +66,13 @@ export function SiteFooter() {
               </Link>
 
               <Link
+                href="/tournaments"
+                className="text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                Fishing Tournaments
+              </Link>
+
+              <Link
                 href="/faq"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >

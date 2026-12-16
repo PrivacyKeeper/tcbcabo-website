@@ -16,6 +16,7 @@ import {
   Plus,
   Send,
   Trash2,
+  Trophy,
   Upload,
   Waves,
   X,
@@ -32,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { TournamentsPanel } from "./tournaments-panel";
 
 const SPECIES_OPTIONS = [
   "Blue Marlin",
@@ -64,7 +66,7 @@ export function DashboardContent() {
   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<
-    "report" | "bookings" | "calendar"
+    "report" | "bookings" | "calendar" | "tournaments"
   >("report");
 
   const [reports, setReports] = useState<any[]>([]);
@@ -436,7 +438,7 @@ export function DashboardContent() {
       </header>
 
       <main className="mx-auto max-w-[800px] px-4 py-4">
-        <div className="mb-6 grid grid-cols-3 gap-2">
+        <div className="mb-6 grid grid-cols-4 gap-2">
           <button
             type="button"
             onClick={() => setActiveTab("report")}
@@ -474,6 +476,20 @@ export function DashboardContent() {
           >
             <CalendarX className="h-4 w-4" />
             Calendar
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("tournaments")}
+            className={`flex items-center justify-center gap-1 rounded-lg px-2 py-3 text-xs font-medium transition-all sm:text-sm ${
+              activeTab === "tournaments"
+                ? "bg-primary text-primary-foreground"
+                : "border border-border/30 bg-card text-muted-foreground"
+            }`}
+          >
+            <Trophy className="h-4 w-4" />
+            <span className="hidden sm:inline">Tournaments</span>
+            <span className="sm:hidden">Events</span>
           </button>
         </div>
 
@@ -970,12 +986,17 @@ export function DashboardContent() {
                           <p className="text-xs text-muted-foreground">
                             {date?.isBooking
                               ? "Confirmed booking"
-                              : (date?.reason ?? "Blackout")}
+                              : (date?.reason ?? "Blackout").replace(/ \[tournament:[^\]]+\]/, "")}
                           </p>
                         </div>
                       </div>
 
-                      {date?.isBooking ? (
+                      {date?.reason?.includes("[tournament:") ? (
+                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <Trophy className="h-3 w-3" />
+                          Tournaments tab
+                        </span>
+                      ) : date?.isBooking ? (
                         <span className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Lock className="h-3 w-3" />
                           Locked
@@ -997,6 +1018,8 @@ export function DashboardContent() {
             </div>
           </section>
         )}
+
+        {activeTab === "tournaments" && <TournamentsPanel boats={boats} />}
       </main>
     </div>
   );
