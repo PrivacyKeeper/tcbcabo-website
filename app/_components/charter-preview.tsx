@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Fish, Eye, Sunset, PartyPopper, ArrowRight, Clock } from 'lucide-react';
+import { Fish, Eye, Sunset, PartyPopper, ArrowRight, Clock, Trophy } from 'lucide-react';
 
 const CHARTERS = [
   {
@@ -93,11 +93,17 @@ export function CharterPreview() {
           })}
         </div>
 
-        <div className="text-center mt-8">
+        <div className="flex flex-col items-center gap-3 mt-8">
           <Link href="/charters">
-            <Button variant="outline" className="border-primary/30 text-primary hover:bg-primary/10">
+            <Button variant="outline" className="w-56 border-primary/30 text-primary hover:bg-primary/10">
               View All Packages
               <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
+          <Link href="/tournaments">
+            <Button className="w-56">
+              <Trophy className="w-4 h-4 mr-2" />
+              Fishing Tournaments
             </Button>
           </Link>
         </div>
