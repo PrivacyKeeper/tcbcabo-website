@@ -251,3 +251,18 @@ model VillaBooking {
   @@index([checkOutDate])
   @@index([status])
 }
+
+/// "Fishing Reports Around Cabo": daily general summary of public area fleet
+/// reports (NOT TCB catches). Written by /api/cron/area-fleet-reports.
+model AreaFleetReport {
+  id                String    @id @default(cuid())
+  reportDate        DateTime  @unique @db.Date
+  summary           String
+  species           String[]  @default([])
+  waterTemp         String?
+  sourceCount       Int       @default(0)
+  sourcesFrom       DateTime? @db.Date
+  sourcesTo         DateTime? @db.Date
+  sourceFingerprint String?
+  createdAt         DateTime  @default(now())
+}
