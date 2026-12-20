@@ -30,7 +30,7 @@ export function CookieNotice() {
       role="region"
       aria-label="Cookie notice"
       data-cookie-notice
-      className="fixed inset-x-2 bottom-[68px] z-40 mx-auto max-w-xl rounded-lg border border-border/50 bg-background/95 p-3 shadow-lg backdrop-blur-xl lg:bottom-4"
+      className="fixed inset-x-2 top-[72px] z-40 mx-auto max-w-xl rounded-lg border border-border/50 bg-background/95 p-3 shadow-lg backdrop-blur-xl sm:top-[88px] lg:inset-x-auto lg:top-auto lg:bottom-4 lg:right-4 lg:mx-0 lg:w-96"
     >
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-xs leading-snug text-muted-foreground">
