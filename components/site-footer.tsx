@@ -9,7 +9,7 @@ const EMAIL = "info@stripedworldcharters.com";
 export function SiteFooter() {
   return (
     <footer className="border-t border-border/50 bg-background">
-      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[1200px] px-4 pt-12 pb-24 sm:px-6 lg:pb-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
             <div className="mb-4 flex items-center gap-2">
@@ -152,6 +152,15 @@ export function SiteFooter() {
             <span className="hidden text-border sm:inline">|</span>
 
             <Link
+              href="/cookie-policy"
+              className="text-xs text-muted-foreground transition-colors hover:text-primary"
+            >
+              Cookie Policy
+            </Link>
+
+            <span className="hidden text-border sm:inline">|</span>
+
+            <Link
               href="/policies/disclaimers"
               className="text-xs text-muted-foreground transition-colors hover:text-primary"
             >
@@ -170,6 +179,9 @@ export function SiteFooter() {
 
           <p className="text-center text-xs text-muted-foreground">
             © 2026 TCB LLC. All rights reserved.
+          </p>
+          <p className="mt-1 text-center text-[11px] text-muted-foreground/70">
+            Designed by Apps 1, LLC
           </p>
         </div>
       </div>

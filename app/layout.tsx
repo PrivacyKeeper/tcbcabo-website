@@ -5,6 +5,7 @@ import './globals.css';
 import { Providers } from './providers';
 import { Toaster } from '@/components/ui/sonner';
 import { ChunkLoadErrorHandler } from '@/components/chunk-load-error-handler';
+import { CookieNotice } from '@/components/cookie-notice';
 import type { Metadata } from 'next';
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Toaster />
           <ChunkLoadErrorHandler />
+          <CookieNotice />
         </Providers>
       </body>
     </html>

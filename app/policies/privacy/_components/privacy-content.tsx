@@ -112,6 +112,13 @@ export function PrivacyContent() {
 
         <div className="mt-10 p-5 bg-muted/30 rounded-lg border border-border/20 text-center">
           <p className="text-muted-foreground text-sm">
+            For details on the cookies this site uses, see our{' '}
+            <Link href="/cookie-policy" className="text-primary hover:underline">
+              Cookie Policy
+            </Link>
+            .
+          </p>
+          <p className="text-muted-foreground text-sm mt-2">
             Privacy questions? Contact us at{' '}
             <a href="mailto:info@stripedworldcharters.com" className="text-primary hover:underline">
               info@stripedworldcharters.com
